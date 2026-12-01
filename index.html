@@ -1526,6 +1526,29 @@ table.avt .avm2{font-size:11.5px;color:var(--ink-2);white-space:nowrap}
 .avanntete .grow{flex:1}
 .avanntete input.avprix{width:120px;font-weight:700}
 .avanng{padding:8px 0 0!important}
+/* ------------------------------------- un lot de copropriété, et ses parts
+   Une carte par lot, parce qu'un lot est une unité qu'on lit d'un bloc —
+   son numéro, son type, sa désignation — et non une ligne de tableau de
+   plus. Les tantièmes vivent DANS la carte : ils appartiennent au lot. */
+.lotc{border:1px solid var(--line);border-radius:10px;background:#faf7f5;
+  padding:10px 12px;margin-top:10px}
+.lott{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+.lott .grow{flex:1}
+.lott .lotno{font-weight:700;color:var(--bandeau);font-size:12.5px;
+  white-space:nowrap}
+.lotg{padding:0!important}
+.lotg .pf input,.lotg .pf select{width:100%}
+.lottt{margin-top:9px;border-top:1px dashed var(--line);padding-top:8px}
+.lottt > label{display:block;font-size:11.5px;color:var(--ink-2);margin-bottom:5px}
+.lotl{display:flex;align-items:center;gap:7px;margin-bottom:5px;flex-wrap:wrap}
+.lotl input.tnum{width:84px;text-align:right}
+.lotl input.ttot{width:96px;text-align:right}
+.lotl .tsep,.lotl .tsuf{color:var(--ink-2);font-size:12px}
+.lotl .withadd{flex:1;min-width:170px;display:flex}
+.lotl .withadd select{flex:1}
+.lotcum{margin-top:10px;font-size:12px;color:var(--ink-2)}
+.lotcum:empty{display:none}
+.lotcum b{color:var(--bandeau)}
 .dnote.avmanque{color:#9a3412;background:#fff7ed;border:1px solid #fed7aa;
   border-radius:9px;padding:8px 11px;margin:10px 0 0}
 /* les éléments d'une pièce, sur sa ligne de description : en lecture, ils
@@ -2297,8 +2320,13 @@ table.tdb.statuts tr.adet.vide td{color:var(--ink-3);font-style:italic;text-alig
    sur un écran de bureau, deux par deux sur une tablette en portrait, et
    l'une sous l'autre sur un téléphone — la grille s'en charge seule, sans
    qu'on ait à compter les tuiles. */
-.altuiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;
+/* CINQ TUILES, ET LA MÊME LARGEUR QUE LE TABLEAU : la grille occupe la
+   largeur de son rang, exactement comme le tableau des dossiers. Passée
+   sous 1480 px, cinq colonnes serreraient trop les grands nombres — on
+   passe à trois, puis à deux, puis à une. */
+.altuiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;
   margin-bottom:18px}
+@media (max-width:1480px){ .altuiles{grid-template-columns:repeat(3,minmax(0,1fr))} }
 @media (max-width:1180px){ .altuiles{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (max-width:620px){ .altuiles{grid-template-columns:1fr} }
 .altuile{display:flex;flex-direction:column;align-items:center;gap:0;
@@ -2375,6 +2403,22 @@ table.tdb.statuts tr.adet.vide td{color:var(--ink-3);font-style:italic;text-alig
 .tral1.proche{background:#fef3c7;border-color:#fcd34d;color:#92400e}
 .tral1.veille{background:#fefce8;border-color:#fde68a;color:#854d0e}
 .tral1.calme {background:#f8f4f2;border-color:#ded2ce;color:#65554b}
+/* ------------------------------- le tableau des estimations à relancer
+   Même grille que « Dossiers à traiter », deux colonnes de plus : la date
+   de remise, qui situe le compte, et les deux gestes au bout de la ligne. */
+.estrow{grid-template-columns:110px minmax(100px,.9fr) minmax(140px,1.3fr) 104px
+  minmax(226px,1.5fr) 188px}
+.estrow .estrem{color:var(--ink-2);white-space:nowrap}
+.estrow .estact{display:flex;gap:6px;justify-content:flex-end;flex-wrap:nowrap}
+.estrow .estact button{white-space:nowrap}
+.estrow.arretee{opacity:.72}
+.estrow .tral1{cursor:default}
+.estrow .tral1.orange{background:#fef3c7;border-color:#fcd34d;color:#92400e}
+.estrow .tral1.rouge {background:#fee2e2;border-color:#f87171;color:#991b1b}
+@media(max-width:1100px){
+  .estrow{grid-template-columns:1fr 1fr;gap:6px}
+  .estrow .estact{justify-content:flex-start}
+}
 @media(max-width:860px){
   .trrow{grid-template-columns:72px minmax(0,1fr);gap:4px 10px}
   .trrow.tete{display:none}
@@ -3012,7 +3056,7 @@ table.tdb .puce.resilie{background:#897466}
 <body>
 
 <div class="topbar">
-  <div class="brand" title="Version du 26 novembre 2026, 18 h 40">Dossiers de vente</div>
+  <div class="brand" title="Version du 1er décembre 2026, 19 h 45">Dossiers de vente</div>
   <div class="refbox">
     <label for="refInput" class="req">Mandat n°</label>
     <input id="refInput" type="text" data-b="mandat.num" placeholder="1041">
@@ -3242,7 +3286,7 @@ table.tdb .puce.resilie{background:#897466}
 
   <div class="panel" id="p-aide">
     <div class="card"><h2>Mode d'emploi</h2><div class="body" id="aideBody"></div></div>
-    <p class="versnote">Version du <b>26 novembre 2026, 18 h 40</b>. <span id="versMode"></span>
+    <p class="versnote">Version du <b>1er décembre 2026, 19 h 45</b>. <span id="versMode"></span>
       Si une nouveauté attendue ne s'y trouve pas, c'est que le fichier ouvert n'est pas
       le dernier : remplacez-le, puis rouvrez-le en forçant le rafraîchissement
       (<kbd>Ctrl</kbd> + <kbd>F5</kbd>).</p>
@@ -3676,6 +3720,19 @@ const LISTS_DEFAULT = {
      trajet réels : voir « Le secteur sur la carte ». */
   vitesses:   {pied:"4,3", velo:"15", voiture:"40"},
   sitJur:     ["Monopropriété","Copropriété","ASL","Lotissement","Autre"],
+  /* LES LOTS D'UNE COPROPRIÉTÉ
+     Un lot n'est pas un bien : c'est une ligne de l'état descriptif de
+     division, et une vente en comporte souvent plusieurs — l'appartement,
+     la cave, le garage. Ces deux listes-ci se modifient comme les autres :
+     chaque copropriété a ses usages, et personne ne les connaît d'avance. */
+  typeLot:    ["Appartement","Cave","Garage","Box","Parking","Cellier","Grenier",
+               "Combles","Maison","Local commercial","Chambre de service",
+               "Jardin privatif","Terrasse","Débarras","Autre"],
+  /* la nature des charges à laquelle une ligne de tantièmes se rapporte */
+  natureTantieme:["Parties communes générales","Charges générales",
+               "Charges spéciales","Ascenseur","Chauffage collectif",
+               "Eau froide","Espaces verts","Bâtiment","Sous-sol / parking",
+               "Autre"],
   civilite:   ["M.","Mme"],
   qualite:    ["M.","Mme","M. et Mme","Indivision","SCI","SARL","SAS","Société","Succession"],
   sitMat:     ["Célibataire","Marié(e)","Pacsé(e)","Divorcé(e)","Veuf(ve)","Séparé(e) de corps"],
@@ -3819,6 +3876,11 @@ const LISTS_DEFAULT = {
   coteHono:   ["Vendeur","Acquéreur","Les deux"],
   motifResil: ["Vendu par un autre mandataire","Vendu par le propriétaire","Retrait de la vente",
                "Bien loué","Désaccord sur le prix","Fin du mandat","Autre"],
+  /* pourquoi l'on cesse de relancer un propriétaire après une estimation :
+     ce n'est pas un abandon, c'est une décision, et elle se note */
+  motifArretEstim: ["Mandat pris par un confrère","Vendu de particulier à particulier",
+               "Bien retiré de la vente","Désaccord sur le prix","Bien loué",
+               "Propriétaire injoignable","Projet reporté","Sans suite","Autre"],
   /* pourquoi un prospect écarte un bien qu'on lui a proposé */
   motifEcart: ["Prix trop élevé","Quartier","Surface insuffisante","État du bien",
                "Travaux à prévoir","Étage","Pas de stationnement","Extérieur insuffisant",
@@ -3908,6 +3970,8 @@ const LISTS_DEFAULT = {
 
 const LIST_LABELS = {
   mandat:"Types de mandat", typeBien:"Types de bien", sitJur:"Situations juridiques",
+  typeLot:"Lots de copropriété — types",
+  natureTantieme:"Tantièmes — natures de charges",
   qualite:"Qualité / civilité des parties",
   sitMat:"Situations matrimoniales", nationalite:"Nationalités",
   chauffage:"Modes de chauffage", froid:"Refroidissement", ecs:"Production d'eau chaude",
@@ -3919,6 +3983,7 @@ const LIST_LABELS = {
   exposition:"Expositions", etatBien:"États du bien", piecesNoms:"Noms de pièces",
   niveauPiece:"Niveaux des pièces",
   condSusp:"Financement", motifResil:"Motifs de résiliation d'un mandat",
+  motifArretEstim:"Motifs d'arrêt du suivi d'une estimation",
   genreAction:"Genres d'action (historiques)",
   voieRemise:"Remise d'une estimation (par quelle voie)",
   motifEcart:"Motifs d'écart d'un bien (demandeurs)",
@@ -5565,7 +5630,7 @@ function blankDossier(){
        prospection, elle, tient dans le journal — voir « LES BIENS D'AVANT
        LE MANDAT ». */
     sansMandat:false, mandatPrisLe:"",
-    estim:{rdv:"", remise:"", voie:"", mini:"", maxi:""},
+    estim:{rdv:"", remise:"", voie:"", mini:"", maxi:"", relances:{}},
     /* l'avis de valeur remis au propriétaire : voir « L'AVIS DE VALEUR » */
     av:avisVide(),
     fin:{condSusp:"",condSuspAutre:"",depot:"",depot5:false,depotMontant:""},
@@ -5593,6 +5658,8 @@ function blankDossier(){
     pieces:[],
     /* les parcelles cadastrales du bien : un bien en compte souvent plusieurs */
     parcelles:[],
+    /* les lots de copropriété compris dans la vente, avec leurs tantièmes */
+    lots:[],
     /* processus de vente annulés : chacun garde ses dates, son client et sa note */
     annulations:[],
     /* facture d'honoraires : destinataire, numéro saisi à la main, date du jour
@@ -6224,7 +6291,8 @@ function villesDuContexte(path, attr){
 /* Deux listes se lisent dans l'ordre où elles sont écrites, et non par
    ordre alphabétique : le type de bien va du plus courant au plus rare, et
    l'objet d'une recherche suit l'usage. */
-const LISTES_ORDRE = ["typeBien", "nomRecherche", "typeCharge", "periodeCharge"];
+const LISTES_ORDRE = ["typeBien", "nomRecherche", "typeCharge", "periodeCharge",
+                      "typeLot", "natureTantieme"];
 function optionsFor(kind, path){
   if(kind.startsWith("list:")){
     const cle = kind.slice(5), l = (L[cle] || []).slice();
@@ -7397,6 +7465,7 @@ function remplissagePieces(){
 }
 function remplissageVolet(cle){
   if(cle === "pieces") return remplissagePieces();
+  if(cle === "lots")   return remplissageLots();
   if(/^lg:/.test(cle)){
     const g = (logementsDe(D) || []).filter(x=> x && x.id === cle.slice(3))[0];
     if(!g) return null;
@@ -7415,6 +7484,20 @@ function remplissageVolet(cle){
   const n = l.filter(p=> rempli(get(D, p))).length;
   return {n, total:l.length, mot:n + " champ" + (n > 1 ? "s" : "")
           + " sur " + l.length};
+}
+/* UN LOT COMPLET, c'est un numéro, un type, une désignation et au moins
+   une ligne de tantièmes chiffrée. La tuile compte ce qui manque, lot par
+   lot : « 3 lots sur 4 complets » dit mieux que « 75 % ». */
+function remplissageLots(){
+  const l = lotsDe(D).filter(lotRempli);
+  if(!l.length) return {n:0, total:1, mot:"aucun lot saisi"};
+  const complet = x=> !!(String(x.num || "").trim() && String(x.type || "").trim()
+    && String(x.designation || "").trim()
+    && (x.tantiemes || []).some(t=> num(t.num) !== null && num(t.total)));
+  const n = l.filter(complet).length;
+  return {n, total:l.length,
+    mot:n + " lot" + (n > 1 ? "s" : "") + " complet" + (n > 1 ? "s" : "")
+        + " sur " + l.length};
 }
 /* la copropriété se lit sur la fiche de l'immeuble, pas sur le dossier */
 function remplissageCopro(){
@@ -7988,6 +8071,81 @@ function fermerSecondMode(ref){
    L'étage, lui, ne veut rien dire ailleurs que sur un appartement. */
 function estCoproBien(dossier){
   return ((dossier || D).bien || {}).sitJur === "Copropriété"; }
+/* =====================================================================
+   LES LOTS COMPRIS DANS LA VENTE
+   ---------------------------------------------------------------------
+   Un lot n'est pas un bien : c'est une ligne de l'état descriptif de
+   division. Une vente en copropriété en comporte presque toujours
+   PLUSIEURS — l'appartement, la cave, le garage —, et c'est leur
+   énumération, avec leurs tantièmes, que reprend mot pour mot le
+   compromis puis l'acte. Elle se tapait jusqu'ici dans une case libre,
+   ou nulle part.
+
+   Chaque lot porte son NUMÉRO, son TYPE, sa DÉSIGNATION détaillée, et
+   une ou plusieurs lignes de TANTIÈMES : un numérateur, un dénominateur,
+   et la nature des charges à laquelle la quote-part se rapporte. Un lot
+   d'habitation en a souvent deux ou trois — parties communes générales,
+   ascenseur, chauffage —, un garage une seule.
+
+   LE DÉNOMINATEUR APPARTIENT À LA COPROPRIÉTÉ, pas au lot : « sur
+   10 000 » est le même pour tous les lots d'une même nature de charges.
+   C'est pourquoi un lot ajouté reprend les lignes du précédent — mêmes
+   natures, mêmes dénominateurs — et n'a plus que ses numérateurs à
+   saisir. C'est le geste réel : on lit l'état descriptif ligne à ligne.
+
+   L'ASL est traitée comme la copropriété : elle a elle aussi des lots et
+   des quotes-parts de charges, et l'application lui propose déjà la
+   fiche de résidence.
+   ===================================================================== */
+function aDesLots(dossier){
+  return ["Copropriété", "ASL"]
+    .indexOf(((dossier || D).bien || {}).sitJur) >= 0;
+}
+function tantiemeVide(){ return {num:"", total:"", nature:""}; }
+function lotVide(){ return {num:"", type:"", designation:"",
+                            tantiemes:[tantiemeVide()]}; }
+function lotsDe(d){
+  const o = d || D;
+  if(!Array.isArray(o.lots)) o.lots = [];
+  o.lots.forEach(l=>{ if(!Array.isArray(l.tantiemes)) l.tantiemes = []; });
+  return o.lots;
+}
+function lotReprise(x){
+  const o = x || {};
+  return {num: o.num || "", type: o.type || "", designation: o.designation || "",
+    tantiemes: (Array.isArray(o.tantiemes) ? o.tantiemes : []).filter(Boolean)
+      .map(t=> ({num: t.num || "", total: t.total || "", nature: t.nature || ""}))};
+}
+/* le lot suivant hérite des LIGNES du précédent, jamais de ses parts :
+   mêmes natures, mêmes dénominateurs, numérateurs à saisir */
+function lotSuivant(liste){
+  const n = lotVide();
+  const prec = (liste || [])[(liste || []).length - 1];
+  if(prec && prec.tantiemes && prec.tantiemes.length)
+    n.tantiemes = prec.tantiemes.map(t=>
+      ({num:"", total: t.total || "", nature: t.nature || ""}));
+  return n;
+}
+function lotRempli(l){
+  const o = l || {};
+  return !!(String(o.num || "").trim() || String(o.type || "").trim()
+    || String(o.designation || "").trim()
+    || (o.tantiemes || []).some(t=> t && (String(t.num || "").trim()
+        || String(t.nature || "").trim())));
+}
+/* le total des tantièmes repris dans la vente, nature par nature : c'est
+   le chiffre qu'on vérifie contre l'état descriptif */
+function tantiemesCumules(d){
+  const par = {};
+  lotsDe(d).forEach(l=> (l.tantiemes || []).forEach(t=>{
+    const n = num(t.num), lib = String(t.nature || "").trim() || "Sans nature";
+    if(n === null) return;
+    const cle = lib + " / " + String(t.total || "").trim();
+    if(!par[cle]) par[cle] = {nature:lib, total:t.total || "", somme:0, n:0};
+    par[cle].somme += n; par[cle].n++;
+  }));
+  return Object.keys(par).map(k=> par[k]).filter(x=> x.n);
+}
 function estAppartement(){ return (D.bien || {}).type === "Appartement"; }
 
 /* --------------------------------- ce que le détail des pièces apprend ---
@@ -8340,6 +8498,9 @@ function pagesBien(){
     logementsDe(D).forEach((g, i)=> l.push({cle:"lg:" + g.id,
       lib:nomLogement(g, i), sous:true}));
   } else {
+    /* le volet des lots ne se propose qu'en copropriété ou en ASL : ailleurs,
+       il n'y a pas d'état descriptif de division à recopier */
+    if(aDesLots()) l.push({cle:"lots", lib:"Le ou les lots"});
     l.push({cle:"pieces",  lib:"Les pièces"},
            {cle:"carac",   lib:"Les caractéristiques"},
            {cle:"batiment",lib:"Le bâtiment"},
@@ -10216,6 +10377,91 @@ function cibleParcelles(ires){
   if(!Array.isArray(D.parcelles)) D.parcelles = [];
   return {liste:D.parcelles, res:null};
 }
+/* ------------------------------------------- LE VOLET DES LOTS
+   Une carte par lot. Les tantièmes sont dans la carte parce qu'ils
+   appartiennent au lot — les sortir dans un tableau commun obligerait à
+   redire à chaque ligne de quel lot elle parle. */
+function ligneTantieme(i, j, t){
+  return `<div class="lotl">
+    <input type="text" inputmode="numeric" class="tnum" data-tant="${i}:${j}:num"
+      value="${esc(t.num || "")}" placeholder="000" title="Part de ce lot">
+    <span class="tsep">/</span>
+    <input type="text" inputmode="numeric" class="ttot" data-tant="${i}:${j}:total"
+      value="${esc(t.total || "")}" placeholder="10000"
+      title="Total de la copropriété pour cette nature de charges">
+    <span class="tsuf">èmes</span>
+    ${controlRaw(`${i}:${j}:nature`, "list:natureTantieme", t.nature || "", "",
+      "data-tant")}
+    <button type="button" class="xbtn mini sup" data-tantdel="${i}:${j}"
+      title="Retirer cette ligne de tantièmes">✕</button></div>`;
+}
+function carteLot(l, i){
+  const t = (l.tantiemes || []).map((x, j)=> ligneTantieme(i, j, x)).join("");
+  return `<div class="lotc">
+    <div class="lott">
+      <span class="lotno">Lot ${i + 1}</span>
+      <span class="grow"></span>
+      <button type="button" class="xbtn mini sup" data-lotdel="${i}"
+        title="Retirer ce lot">✕</button>
+    </div>
+    <div class="dgrid lotg">
+      <div class="pf"><label>N° de lot</label>
+        <input type="text" data-lot="${i}:num" value="${esc(l.num || "")}"
+          placeholder="42"></div>
+      <div class="pf"><label>Type</label>${
+        controlRaw(`${i}:type`, "list:typeLot", l.type || "", "", "data-lot")}</div>
+      <div class="pf wide"><label>Désignation détaillée</label>
+        <textarea data-lot="${i}:designation" rows="2"
+          placeholder="Un appartement au deuxième étage, porte droite, comprenant entrée, séjour, cuisine, deux chambres, salle de bains et WC">${
+          esc(l.designation || "")}</textarea></div>
+    </div>
+    <div class="lottt">
+      <label>Tantièmes</label>
+      ${t || `<p class="muted" style="margin:0 0 6px">Aucune ligne de tantièmes.</p>`}
+      <button type="button" class="addbtn mini" data-tantadd="${i}"
+        >+ Une ligne de tantièmes</button>
+    </div></div>`;
+}
+function tableauLots(){
+  const l = lotsDe(D);
+  const r = residenceDuBien();
+  return `<div class="dsec"><h4>Le ou les lots compris dans la vente</h4>
+    <p class="dnote" style="margin-top:0">Un lot n'est pas un bien : c'est une ligne de
+      l'<b>état descriptif de division</b>. Une vente en copropriété en comporte presque
+      toujours plusieurs — l'appartement, la cave, le garage —, et c'est cette
+      énumération, avec ses tantièmes, que reprennent mot pour mot le compromis puis
+      l'acte.${r.nom ? ` La copropriété est <b>${esc(r.nom)}</b>.` : ""}</p>
+    ${l.map(carteLot).join("") ||
+      `<p class="muted" style="margin:10px 0 0">Aucun lot saisi.</p>`}
+    <div class="dact"><button type="button" class="addbtn" data-lotadd="1"
+      >+ Un lot</button></div>
+    <div class="lotcum">${texteCumulLots(D)}</div>
+    <p class="dnote">Le <b>dénominateur</b> appartient à la copropriété, pas au lot :
+      « sur 10 000 » est le même pour tous les lots d'une même nature de charges. C'est
+      pourquoi <b>un lot ajouté reprend les lignes du précédent</b> — mêmes natures,
+      mêmes dénominateurs — et n'a plus que ses parts à saisir : c'est le geste réel,
+      on lit l'état descriptif ligne à ligne. Les deux listes, <b>Type</b> et la nature
+      des charges, se complètent par le <b>+</b> et se corrigent dans
+      l'onglet <b>Listes</b>.</p></div>`;
+}
+/* Le cumul se recalcule sous les doigts, SANS redessiner les cases : la
+   règle de la maison veut que ce qui porte la saisie et ce qui porte le
+   résultat soient deux rendus distincts. La ligne est donc toujours
+   présente, même vide — une règle CSS la masque tant qu'elle n'a rien à
+   dire —, de sorte qu'on n'a jamais à recomposer la page pour la faire
+   naître sous les doigts de quelqu'un. */
+function texteCumulLots(d){
+  const cum = tantiemesCumules(d);
+  if(!cum.length) return "";
+  return "Repris dans la vente : " + cum.map(x=>
+    `<b>${esc(x.somme.toLocaleString("fr-FR"))}</b>${
+      x.total ? " / " + esc(x.total) + " èmes" : " èmes"} — ${esc(x.nature)}${
+      x.n > 1 ? " (" + x.n + " lots)" : ""}`).join(" &nbsp;·&nbsp; ");
+}
+function majCumulLots(){
+  const z = document.querySelector("#detailCorps .lotcum");
+  if(z) z.innerHTML = texteCumulLots(D);
+}
 function tableauParcelles(ires){
   const c = cibleParcelles(ires);
   const chez = (ires === undefined || ires === null || ires === "")
@@ -10547,6 +10793,7 @@ function renderDetail(){
         ${r.nom ? `Saisi ici, il est reporté sur la <b>résidence</b> et servira à tous
           ses lots.` : ""}</p></div>`;
   }
+  else if(page === "lots")    corps = tableauLots();
   else if(page === "pieces")  corps = tableauPieces(o);
   else if(page === "batiment") corps = blocDetail(o, chemin, VISITE_BATIMENT) +
     blocDetail(o, chemin, VISITE_TECHNIQUE) + tableauTravaux(o);
@@ -16351,6 +16598,97 @@ function estimDe(d){
 function dateEstimation(d){
   const e = estimDe(d);
   return [e.rdv, e.remise].filter(isoValide).sort().pop() || "";
+}
+/* =====================================================================
+   LA RELANCE APRÈS UNE ESTIMATION
+   ---------------------------------------------------------------------
+   Un avis de valeur remis et jamais relancé, c'est un mandat perdu sans
+   qu'on sache pourquoi. Trois rappels suffisent, et ils sont espacés
+   comme l'attente d'un propriétaire : à SEPT JOURS il vient de lire le
+   document et il a des questions ; à TRENTE il a comparé ailleurs ; à
+   QUATRE-VINGT-DIX il a soit vendu, soit renoncé — et dans les deux cas
+   il faut le savoir.
+
+   DEUX CONDITIONS, ET ELLES SE LISENT SEULES. La première : l'avis a été
+   REMIS — c'est la date de remise qui lance le compte, pas celle de la
+   visite. La seconde : le bien n'a pas de MANDAT. Un bien estimé devenu
+   mandat n'a plus à être relancé, il a sa place dans le portefeuille et
+   dans le tableau des dossiers à traiter ; `sansMandat` le dit, et la
+   bascule au mandat éteint l'alerte d'elle-même, sans rien à cocher.
+
+   UNE SEULE ALERTE À LA FOIS. Un avis remis il y a cent jours et jamais
+   relancé ne doit pas faire trois lignes : la relance à sept jours n'a
+   plus de sens, c'est celle à quatre-vingt-dix qui se pose. On montre
+   donc le palier le PLUS AVANCÉ qui soit échu et non traité, et marquer
+   celui-là traité marque les précédents du même coup — ils sont devenus
+   sans objet.
+
+   L'ARRÊT n'est pas un abandon, c'est une décision : le propriétaire a
+   confié ailleurs, a vendu seul, a renoncé. On la note, avec son motif,
+   et plus aucune alerte ne se pose sur ce bien. Elle se reprend d'un
+   bouton si l'on s'est trompé.
+   ===================================================================== */
+const RELANCES_ESTIM = [
+  {k:"j7",  j:7,  lib:"Relance à 7 jours"},
+  {k:"j30", j:30, lib:"Relance à 30 jours"},
+  {k:"j90", j:90, lib:"Relance à 90 jours"}
+];
+function relancesDe(d){
+  const e = estimDe(d);
+  if(!e.relances || typeof e.relances !== "object") e.relances = {};
+  return e.relances;
+}
+/* la relance qui se pose aujourd'hui sur ce bien, ou rien */
+function relanceEstimation(d){
+  const o = d || D;
+  if(!sansMandat(o)) return null;            // un mandat éteint le suivi
+  const e = estimDe(o);
+  const rem = isoValide(e.remise) ? e.remise : "";
+  if(!rem) return null;                      // rien de remis, rien à relancer
+  const r = relancesDe(o);
+  if(isoValide(r.arret)) return null;        // suivi arrêté, et on sait pourquoi
+  let faitMax = -1;
+  RELANCES_ESTIM.forEach((x, i)=>{ if(isoValide(r[x.k])) faitMax = i; });
+  let due = null;
+  RELANCES_ESTIM.forEach((x, i)=>{
+    if(i <= faitMax) return;                 // un palier plus avancé est déjà traité
+    const ech = ajouteJours(rem, x.j);
+    if(!isoValide(ech) || ech > auj()) return;
+    due = {k:x.k, j:x.j, lib:x.lib, ech, rang:i};
+  });
+  if(!due) return null;
+  const j = joursAvant(due.ech);
+  return Object.assign(due, {remise: rem, retard: j === null ? 0 : Math.max(0, -j),
+    depuis: Math.max(0, -(joursAvant(rem) === null ? 0 : joursAvant(rem)))});
+}
+/* marquer un palier traité : les précédents le deviennent aussi, ils sont
+   sans objet — on ne relance pas à sept jours ce qu'on vient de relancer
+   à trente */
+function marquerRelance(d, k){
+  const r = relancesDe(d);
+  const i = RELANCES_ESTIM.map(x=> x.k).indexOf(k);
+  if(i < 0) return;
+  RELANCES_ESTIM.forEach((x, n)=>{ if(n <= i && !isoValide(r[x.k])) r[x.k] = auj(); });
+}
+/* les biens dont la relance est échue, du plus en retard au plus récent */
+function estimationsARelancer(cote){
+  const out = [];
+  alertesCote(cote).forEach(d=>{
+    const rel = relanceEstimation(d);
+    if(rel) out.push({d, rel});
+  });
+  return out.sort((a, b)=> b.rel.retard - a.rel.retard);
+}
+/* celles dont le suivi a été arrêté : elles ne sonnent plus, mais elles ne
+   disparaissent pas — on doit pouvoir revenir sur une décision */
+function estimationsArretees(cote){
+  const out = [];
+  alertesCote(cote).forEach(d=>{
+    if(!sansMandat(d)) return;
+    const r = relancesDe(d);
+    if(isoValide(r.arret)) out.push({d, arret:r.arret, motif:r.motif || ""});
+  });
+  return out.sort((a, b)=> String(b.arret).localeCompare(String(a.arret)));
 }
 /* « prospection » ou « estimation » : la plus récente des deux dates
    l'emporte. Sans aucune date, on prospecte — c'est par là qu'on commence. */
@@ -24317,6 +24655,159 @@ function tableauDossiersATraiter(cote){
       <span class="trc tral">Ce qu'il y a à faire</span>
     </div>${lignes}</div>`;
 }
+/* --------------------------------- ÉCRIRE DANS UN DOSSIER QU'ON NE TIENT PAS
+   Le tableau d'Aujourd'hui agit sur des dossiers qui ne sont pas celui
+   qui est ouvert. On lit donc le dossier dans le stockage, on le modifie,
+   on le réécrit — et si c'est par hasard le dossier courant, on le
+   remplace en mémoire aussi, sans quoi l'écran et le stockage diraient
+   deux choses différentes jusqu'au prochain rechargement. */
+function ecrireDansDossier(id, faire){
+  const tous = allDossiers();
+  if(!tous[id]){ toast("Dossier introuvable"); return null; }
+  const d = migrate(tous[id]);
+  faire(d);
+  tous[id] = d;
+  try{ localStorage.setItem(LS_DOSS, JSON.stringify(tous)); }
+  catch(e){ toast("L'enregistrement a échoué : " + (e.message || e)); return null; }
+  if(D && D.id === id) D = d;
+  return d;
+}
+function rafraichirApresRelance(){
+  renderAujourdhui();
+  majTiroirAuj();
+}
+function relanceFaite(id){
+  const d = ecrireDansDossier(id, x=>{
+    const rel = relanceEstimation(x);
+    if(rel) marquerRelance(x, rel.k);
+  });
+  if(!d) return;
+  rafraichirApresRelance();
+  toast("Relance notée au " + fdate(auj()));
+}
+/* L'ARRÊT SE MOTIVE. Une case libre aurait laissé passer le vide ; une
+   liste modifiable propose ce qui revient et accepte le reste par le
+   « + ». Le motif se relit dans le tableau, sous « Suivis arrêtés ». */
+function ouvrirArretEstimation(id){
+  const tous = allDossiers();
+  const d = tous[id] ? migrate(tous[id]) : null;
+  if(!d){ toast("Dossier introuvable"); return; }
+  const b = d.bien || {};
+  const adr = [b.adresse, [b.cp, b.ville].filter(Boolean).join(" ")]
+    .filter(Boolean).join(", ") || "ce bien";
+  popup({titre:"Arrêter le suivi de cette estimation",
+    corps:`<p style="margin-top:0">Plus aucune relance ne se posera sur
+        <b>${esc(adr)}</b>${proprietaireCourt(d) !== "—"
+          ? " — " + esc(proprietaireCourt(d)) : ""}.</p>
+      <div class="pgrid" style="padding:0">
+        <div class="pf wide"><label>Motif de l'arrêt</label>${
+          controlRaw("arretMotif", "list:motifArretEstim", "", "", "data-arretm")}</div>
+      </div>
+      <p class="muted" style="margin-bottom:0">Ce n'est pas un abandon, c'est une
+        décision : elle se relit dans « Suivis arrêtés », au bas du tableau, et se
+        reprend d'un bouton si vous changez d'avis.</p>`,
+    boutons:[{lib:"Annuler"}, {lib:"Arrêter le suivi", primaire:true, action:()=>{
+      const e = document.querySelector('#popCorps [data-arretm="arretMotif"]');
+      const motif = e ? String(e.value || "").trim() : "";
+      const r = ecrireDansDossier(id, x=>{
+        const rl = relancesDe(x);
+        rl.arret = auj(); rl.motif = motif;
+      });
+      if(!r) return;
+      rafraichirApresRelance();
+      toast("Suivi arrêté" + (motif ? " — " + motif : ""));
+    }}]});
+}
+function reprendreEstimation(id){
+  const d = ecrireDansDossier(id, x=>{
+    const r = relancesDe(x);
+    delete r.arret; delete r.motif;
+  });
+  if(!d) return;
+  rafraichirApresRelance();
+  toast("Suivi repris");
+}
+
+/* ------------------------------ LE TABLEAU DES ESTIMATIONS À RELANCER
+   Même forme que « Dossiers à traiter » — on lit les deux de la même
+   façon —, avec deux boutons au bout de la ligne : le geste est à portée
+   de la ligne qui le réclame. Un tableau où l'on ne peut rien faire
+   oblige à retrouver à la main ce qu'il vient de nommer. */
+function tableauEstimARelancer(cote){
+  const l = estimationsARelancer(cote);
+  const arretees = estimationsArretees(cote);
+  const cell = (contenu, cls, attr, bulle)=>
+    `<span class="trc ${cls}"${attr || ""}${bulle
+      ? ` data-bulle="${esc(bulle)}"` : ""}>${contenu}</span>`;
+  const ligne = x=>{
+    const d = x.d, r = x.rel, b = d.bien || {}, c = critBien(d);
+    const prop = proprietaireCourt(d);
+    const adr = [b.adresse, [b.cp, b.ville].filter(Boolean).join(" ")]
+      .filter(Boolean).join(", ") || "adresse non renseignée";
+    const etat = r.retard > 30 ? "rouge" : r.retard > 7 ? "orange" : "";
+    return `<div class="trrow estrow">
+      ${cell(esc(c.type || "Bien"), "trtype",
+        ` role="button" tabindex="0" data-dossgo="${esc(d.id)}|general"`,
+        "Ouvrir ce dossier")}
+      ${cell(esc(prop), "trprop",
+        prop === "—" ? "" : ` role="button" tabindex="0" data-oproprio="${esc(d.id)}"`,
+        prop === "—" ? "" : "Ouvrir la fiche de " + prop)}
+      ${cell(esc(adr), "tradr",
+        ` role="button" tabindex="0" data-dossgo="${esc(d.id)}|general"`, adr)}
+      ${cell(esc(fdate(r.remise)), "estrem", "",
+        "Avis remis il y a " + r.depuis + " jours")}
+      <span class="trc tral"><span class="tral1 ${etat}">${esc(r.lib)}${
+        r.retard ? " — échue depuis " + r.retard + " j" : " — aujourd'hui"}</span></span>
+      <span class="trc estact">
+        <button type="button" class="tbtn light mini" data-estfait="${esc(d.id)}"
+          title="Le propriétaire a été relancé : le palier suivant prendra le relais"
+          >Relance faite</button>
+        <button type="button" class="xbtn mini" data-estarret="${esc(d.id)}"
+          title="Cesser de relancer ce propriétaire, et dire pourquoi"
+          >Arrêter…</button></span>
+    </div>`;
+  };
+  const tete = `<div class="trrow estrow tete">
+      <span class="trc trtype">Type de bien</span>
+      <span class="trc trprop">Propriétaire</span>
+      <span class="trc tradr">Adresse du bien</span>
+      <span class="trc estrem">Avis remis le</span>
+      <span class="trc tral">Relance à faire</span>
+      <span class="trc estact"></span>
+    </div>`;
+  const corps = l.length
+    ? `<div class="trtab">${tete}${l.map(ligne).join("")}</div>`
+    : vzVideCote(cote, "Aucune relance à faire : tous les avis remis ont été suivis, "
+        + "ou leur suivi a été arrêté.", true);
+  const arret = arretees.length ? `
+    <h3 class="avissect" style="margin-top:16px">Suivis arrêtés
+      <span class="cnt">${arretees.length}</span></h3>
+    <div class="trtab">${arretees.map(x=>{
+      const b = x.d.bien || {}, c = critBien(x.d);
+      const adr = [b.adresse, [b.cp, b.ville].filter(Boolean).join(" ")]
+        .filter(Boolean).join(", ") || "adresse non renseignée";
+      return `<div class="trrow estrow arretee">
+        ${cell(esc(c.type || "Bien"), "trtype",
+          ` role="button" tabindex="0" data-dossgo="${esc(x.d.id)}|general"`,
+          "Ouvrir ce dossier")}
+        ${cell(esc(proprietaireCourt(x.d)), "trprop")}
+        ${cell(esc(adr), "tradr", "", adr)}
+        ${cell(esc(fdate(x.arret)), "estrem", "", "Suivi arrêté le " + fdate(x.arret))}
+        <span class="trc tral"><span class="tral1">${
+          esc(x.motif || "sans motif")}</span></span>
+        <span class="trc estact"><button type="button" class="tbtn light mini"
+          data-estrepr="${esc(x.d.id)}" title="Reprendre le suivi de ce propriétaire"
+          >Reprendre</button></span></div>`;
+    }).join("")}</div>` : "";
+  return corps + arret + `
+    <p class="muted" style="margin:14px 0 0">Le compte part de la <b>date de remise</b>
+      de l'avis, et s'arrête tout seul dès qu'un <b>mandat</b> est pris : un bien estimé
+      devenu mandat n'est plus ici, il est dans « Dossiers à traiter ». Une seule relance
+      se pose à la fois — <b>la plus avancée qui soit échue</b> : un avis remis il y a
+      cent jours appelle la relance à quatre-vingt-dix, pas les trois. « Relance faite »
+      marque le palier et laisse le suivant venir ; « Arrêter… » met fin au suivi, avec
+      son motif, et se reprend d'un bouton.</p>`;
+}
 /* Les listes ne se déplient plus sous leur tuile : elles s'ouvrent dans
    une fenêtre posée par-dessus la page (voir `ouvrirTiroirAuj`). */
 /* -------------------------------------------------------- LES TROIS TUILES
@@ -24342,17 +24833,26 @@ function tuilesAlertes(cote){
      « s » à la fin d'un groupe de mots donnait « bien à proposers » :
      « proposer » est un verbe, il ne s'accorde pas. Écrire les deux
      formes coûte quatre mots et ne se trompe jamais. */
+  /* les estimations remises qu'il faut relancer : le palier échu et non
+     traité, un bien à la fois — voir « LA RELANCE APRÈS UNE ESTIMATION » */
+  let est = [];
+  try{ est = estimationsARelancer(cote); }catch(e){ est = []; }
+  const estTard = est.filter(x=> x.rel.retard > 7).length;
+  const estParPalier = RELANCES_ESTIM.map(p=>
+    ({p, n: est.filter(x=> x.rel.k === p.k).length})).filter(x=> x.n);
+  /* L'ORDRE DES TUILES EST CELUI DE LA JOURNÉE : ce qui court après un
+     mandat déjà signé d'abord, puis ce qui court après un mandat à
+     prendre, puis les acquéreurs, puis les recherches, puis les avis. */
   const t = [
     {k:"trait", n:aTraiter.length, titre:"Dossiers à traiter",
      det:"mandats à échéance, dates butoir et diagnostics",
      un:"dossier", plur:"dossiers", chaud:true},
-    {k:"avis", n:av.aFaire.length + av.attente.length, titre:"Suivi des avis",
-     det:av.aFaire.length + " à demander · " + av.attente.length + " sans réponse",
-     un:"avis", plur:"avis"},
-    {k:"rech", n:sansRep, titre:"Recherches",
-     det:rech.length + " demandeur" + (rech.length > 1 ? "s" : "")
-         + " en attente d'une réponse",
-     un:"bien à proposer", plur:"biens à proposer"},
+    {k:"estim", n:est.length, titre:"Estimations à traiter",
+     det: est.length
+       ? estParPalier.map(x=> x.n + " à " + x.p.j + " j").join(" · ")
+       : "aucune relance à faire",
+     un:"propriétaire à relancer", plur:"propriétaires à relancer",
+     chaud: !!estTard},
     /* le parcours d'achat : ce qui attend un geste de vous, et rien d'autre */
     {k:"parcours", n:parc.length, titre:"Parcours d'achat",
      det: parc.length
@@ -24360,7 +24860,14 @@ function tuilesAlertes(cote){
           aCaler ? aCaler + " compromis à caler" : ""].filter(Boolean).join(" · ")
          || "offres à transmettre"
        : "aucune offre en cours",
-     un:"offre en cours", plur:"offres en cours", chaud: !!enRetard}
+     un:"offre en cours", plur:"offres en cours", chaud: !!enRetard},
+    {k:"rech", n:sansRep, titre:"Recherches",
+     det:rech.length + " demandeur" + (rech.length > 1 ? "s" : "")
+         + " en attente d'une réponse",
+     un:"bien à proposer", plur:"biens à proposer"},
+    {k:"avis", n:av.aFaire.length + av.attente.length, titre:"Suivi des avis",
+     det:av.aFaire.length + " à demander · " + av.attente.length + " sans réponse",
+     un:"avis", plur:"avis"}
   ];
   return `<div class="altuiles">${t.map(x=> `
     <button type="button" class="altuile grande ${!x.n ? "calme"
@@ -24377,6 +24884,10 @@ const TIROIRS_AUJ = {
          sous:"Un dossier par ligne, du plus pressant au plus lointain. "
             + "Chaque élément de la ligne mène où il désigne.",
          corps:()=> tableauDossiersATraiter("g"), unique:true, large:true},
+  estim:{titre:"Estimations à traiter",
+         sous:"Les avis de valeur remis et non suivis d'un mandat : à relancer "
+            + "à sept, trente et quatre-vingt-dix jours.",
+         corps:()=> tableauEstimARelancer("g"), unique:true, large:true},
   avis: {titre:"Suivi des avis",
          sous:"Les ventes signées à solliciter, et les demandes restées sans réponse.",
          corps:()=> carteAvis("g"), unique:true},
@@ -27312,6 +27823,21 @@ document.addEventListener("input", e=>{
     ecrireProspection(b[0], b[1], t.value, false);
     return;
   }
+  /* un lot, et une ligne de tantièmes : seul le cumul se redessine, jamais
+     la case où l'on tape — c'est la règle de la maison */
+  if(t.dataset.lot !== undefined){
+    const [i, champ] = String(t.dataset.lot).split(":");
+    const l = lotsDe(D)[+i];
+    if(l){ l[champ] = t.value; autosave(); }
+    return;
+  }
+  if(t.dataset.tant !== undefined){
+    const [i, j, champ] = String(t.dataset.tant).split(":");
+    const l = lotsDe(D)[+i];
+    const x = l && (l.tantiemes || [])[+j];
+    if(x){ x[champ] = t.value; autosave(); majCumulLots(); }
+    return;
+  }
   if(t.dataset.parc !== undefined){
     /* « 2:section » depuis un dossier, « 2:section:5 » depuis la fiche de
        l'immeuble n° 5 du carnet : la même liste, prise par l'autre bout */
@@ -27859,7 +28385,7 @@ document.addEventListener("change", e=>{
 });
 
 document.addEventListener("click", e=>{
-  const t = e.target.closest("[data-add],[data-del],[data-bookadd],[data-bookdel],[data-bookportraitdel],[data-booksigndel],[data-versnego],[data-diagdel],[data-histodel],[data-open],[data-dossdel],[data-addlist],[data-search],[data-pick],[data-pj],[data-pjrub],[data-vcf],[data-pli],[data-astat],[data-duo],[data-stats],[data-sdet],[data-annul],[data-anndel],[data-dbien],[data-piecedel],[data-chgdel],[data-parcdel],[data-dvoir],[data-calcop],[data-calcdel],[data-calcadd],[data-pcalc],[data-depcalc],[data-depdel],[data-depadd],[data-pdet],[data-travadd],[data-travdel],[data-fvpdf],[data-avdvf],[data-avautre],[data-avvadd],[data-avvdel],[data-avaadd],[data-avadel],[data-avcoller],[data-avgcherche],[data-avgpick],[data-avgadd],[data-avgdel],[data-avphot],[data-avdoc],[data-avpdf],[data-rendadd],[data-renddel],[data-rendrep],[data-rendport],[data-avptadd],[data-avptdel],[data-peldel],[data-avpthaut],[data-aoff],[data-aon],[data-avis],[data-openavis],[data-sect],[data-etape],[data-bpage],[data-lgadd],[data-lgdel],[data-equipadd],[data-equipdel],[data-occ],[data-ofadd],[data-ofaddbien],[data-oftrans],[data-ofrep],[data-ofcomp],[data-ofechec],[data-ofdel],[data-ofdoc],[data-parcadd],[data-sugpick],[data-sugnon],[data-repradd],[data-reprdel],[data-adr2],[data-tir],[data-dossgo],[data-histsup],[data-btuile],[data-ynb],[data-neuf],[data-mgo],[data-vue],[data-wa],[data-mail],[data-plan],[data-planz],[data-plant],[data-addq],[data-qdel],[data-qsupp]," +
+  const t = e.target.closest("[data-add],[data-del],[data-bookadd],[data-bookdel],[data-bookportraitdel],[data-booksigndel],[data-versnego],[data-diagdel],[data-histodel],[data-open],[data-dossdel],[data-addlist],[data-search],[data-pick],[data-pj],[data-pjrub],[data-vcf],[data-pli],[data-astat],[data-duo],[data-stats],[data-sdet],[data-annul],[data-anndel],[data-dbien],[data-piecedel],[data-chgdel],[data-parcdel],[data-lotadd],[data-lotdel],[data-tantadd],[data-tantdel],[data-dvoir],[data-calcop],[data-calcdel],[data-calcadd],[data-pcalc],[data-depcalc],[data-depdel],[data-depadd],[data-pdet],[data-travadd],[data-travdel],[data-fvpdf],[data-avdvf],[data-avautre],[data-avvadd],[data-avvdel],[data-avaadd],[data-avadel],[data-avcoller],[data-avgcherche],[data-avgpick],[data-avgadd],[data-avgdel],[data-avphot],[data-avdoc],[data-avpdf],[data-rendadd],[data-renddel],[data-rendrep],[data-rendport],[data-avptadd],[data-avptdel],[data-peldel],[data-avpthaut],[data-aoff],[data-aon],[data-avis],[data-openavis],[data-sect],[data-etape],[data-bpage],[data-lgadd],[data-lgdel],[data-equipadd],[data-equipdel],[data-occ],[data-ofadd],[data-ofaddbien],[data-oftrans],[data-ofrep],[data-ofcomp],[data-ofechec],[data-ofdel],[data-ofdoc],[data-parcadd],[data-estfait],[data-estarret],[data-estrepr],[data-sugpick],[data-sugnon],[data-repradd],[data-reprdel],[data-adr2],[data-tir],[data-dossgo],[data-histsup],[data-btuile],[data-ynb],[data-neuf],[data-mgo],[data-vue],[data-wa],[data-mail],[data-plan],[data-planz],[data-plant],[data-addq],[data-qdel],[data-qsupp]," +
     "[data-vsoc],[data-phase],[data-pre],[data-estimprix],[data-prosadd],[data-prosdel],[data-prosp],[data-pgo],[data-prospadd],[data-impouvrir],[data-irisgo],[data-pvide],[data-prospdel],[data-prospretour],[data-retour],[data-persvers],[data-rechadd],[data-rechdup],[data-rechpers],[data-jadd],[data-sectmode],[data-sectfin],[data-sectcercle],[data-sectdel],[data-sectedit],[data-sectqedit],[data-sectqdel],[data-sectqdraw],[data-sectrep],[data-sectplein],[data-courradd],[data-courrdel],[data-waadd],[data-wadel],[data-rdvdel],[data-rdvpers],[data-rdvneuf],[data-rdvann],[data-annvieux],[data-cr],[data-fiche],[data-pers],[data-persretour],[data-rechpers],[data-pgopers],[data-perstri],[data-vcarnet],[data-vpers],[data-oliste],[data-persadd],[data-fraz],[data-actadd],[data-menuact],[data-acgo],[data-oproprio],[data-dfraz]," +
     "[data-ptri],[data-petat],[data-praz],[data-suivre],[data-suividel]," +
     "[data-suivicherche],[data-pdib],[data-ppadd],[data-ppdel]," +
@@ -27968,9 +28494,49 @@ document.addEventListener("click", e=>{
     renderAll(); activerOnglet(page || "general");
     window.scrollTo(0, 0);
     return; }
+  /* ------------------------------- les deux gestes d'une relance d'estimation
+     Ils portent sur un dossier qui n'est PAS forcément celui qui est
+     ouvert : on écrit donc dans le stockage, et l'on recharge le dossier
+     courant s'il se trouve que c'est le même. */
+  if(t.dataset.estfait){ relanceFaite(t.dataset.estfait); return; }
+  if(t.dataset.estarret){ ouvrirArretEstimation(t.dataset.estarret); return; }
+  if(t.dataset.estrepr){ reprendreEstimation(t.dataset.estrepr); return; }
   if(t.dataset.annul){ ouvrirAnnulation(); return; }
   if(t.dataset.dbien){ ouvrirDetail(); return; }
   if(t.dataset.avis){ actionAvis(t.dataset.avis); return; }
+  if(t.dataset.lotadd !== undefined){
+    const l = lotsDe(D);
+    l.push(lotSuivant(l));
+    autosave(); renderDetail(); majDetail();
+    const der = $$('[data-lot$=":num"]').pop();
+    if(der) der.focus();
+    return;
+  }
+  if(t.dataset.lotdel !== undefined){
+    lotsDe(D).splice(+t.dataset.lotdel, 1);
+    autosave(); renderDetail(); majDetail(); return;
+  }
+  if(t.dataset.tantadd !== undefined){
+    const l = lotsDe(D)[+t.dataset.tantadd];
+    if(l){
+      /* une ligne de plus reprend le dénominateur de la précédente : c'est
+         presque toujours la même copropriété, donc le même total */
+      const prec = (l.tantiemes || [])[l.tantiemes.length - 1];
+      const n = tantiemeVide();
+      if(prec) n.total = prec.total || "";
+      l.tantiemes.push(n);
+      autosave(); renderDetail(); majDetail();
+      const der = $$(`[data-tant^="${t.dataset.tantadd}:"][data-tant$=":num"]`).pop();
+      if(der) der.focus();
+    }
+    return;
+  }
+  if(t.dataset.tantdel !== undefined){
+    const [i, j] = String(t.dataset.tantdel).split(":");
+    const l = lotsDe(D)[+i];
+    if(l){ l.tantiemes.splice(+j, 1); autosave(); renderDetail(); majDetail(); }
+    return;
+  }
   if(t.dataset.parcdel !== undefined){
     const [k, ires] = String(t.dataset.parcdel).split(":");
     const cp = cibleParcelles(ires);
@@ -32981,6 +33547,8 @@ function migrate(d){
   out.parcelles = (Array.isArray(d.parcelles) ? d.parcelles : []).filter(Boolean)
     .map(x=> ({prefixe: x.prefixe || "", section: x.section || "", numero: x.numero || "",
                lieudit: x.lieudit || "", contenance: x.contenance || ""}));
+  /* les lots compris dans la vente — voir « LES LOTS COMPRIS DANS LA VENTE » */
+  out.lots = (Array.isArray(d.lots) ? d.lots : []).filter(Boolean).map(lotReprise);
   out.occupation = occupationReprise(d.occupation);
   /* les logements d'un immeuble : chacun a ses pièces, ses caractéristiques
      et son occupation, comme un bien à lui seul */
@@ -33023,8 +33591,13 @@ function migrate(d){
   out.av.rend.charges = (Array.isArray(out.av.rend.charges)
     ? out.av.rend.charges : []).filter(Boolean);
   out.mandatPrisLe = String(d.mandatPrisLe || "");
-  out.estim = Object.assign({rdv:"", remise:"", voie:"", mini:"", maxi:""},
+  out.estim = Object.assign({rdv:"", remise:"", voie:"", mini:"", maxi:"",
+                             relances:{}},
                             (d.estim && typeof d.estim === "object") ? d.estim : {});
+  /* le journal des relances : trois dates de passage, et l'arrêt éventuel
+     avec son motif — voir « LA RELANCE APRÈS UNE ESTIMATION » */
+  out.estim.relances = (out.estim.relances && typeof out.estim.relances === "object")
+    ? Object.assign({}, out.estim.relances) : {};
   out.annulations = (Array.isArray(d.annulations) ? d.annulations : [])
     .filter(Boolean).map(x=> Object.assign({
       id:"", date:"", stade:"", client:"", negoAcq:"", notaireAcq:"", note:"",
@@ -33964,6 +34537,33 @@ const AIDE = [
   "<b>et</b> l'année de référence des prix utilisés pour cette estimation. Le montant est "+
   "toujours là ; l'année, non. Si un portail ou un contrôle vous la réclame, dites-le-moi : "+
   "elle se remet en une ligne."],
+ ["Le ou les lots compris dans la vente",
+  "Un volet de plus dans la fiche du bien, entre <b>L'adresse</b> et <b>Les pièces</b>. "+
+  "Il ne se propose qu'en <b>copropriété</b> et en <b>ASL</b> : ailleurs, il n'y a pas "+
+  "d'état descriptif de division à recopier. "+
+  "<b>Un lot n'est pas un bien</b> : c'est une ligne de l'état descriptif de division. "+
+  "Une vente en copropriété en comporte presque toujours plusieurs — l'appartement, la "+
+  "cave, le garage —, et c'est cette énumération, avec ses tantièmes, que reprennent mot "+
+  "pour mot le compromis puis l'acte. "+
+  "Chaque lot porte son <b>numéro</b>, son <b>type</b> — appartement, cave, garage, box, "+
+  "parking… —, sa <b>désignation détaillée</b>, et une ou plusieurs lignes de "+
+  "<b>tantièmes</b> : une part, un total, et la <b>nature des charges</b> à laquelle "+
+  "cette quote-part se rapporte. Un lot d'habitation en a souvent deux ou trois — parties "+
+  "communes générales, ascenseur, chauffage —, un garage une seule. "+
+  "<b>Le dénominateur appartient à la copropriété, pas au lot</b> : « sur 10 000 » est le "+
+  "même pour tous les lots d'une même nature de charges. C'est pourquoi un <b>lot "+
+  "ajouté reprend les lignes du précédent</b> — mêmes natures, mêmes dénominateurs — et "+
+  "n'a plus que ses parts à saisir. C'est le geste réel : on lit l'état descriptif ligne "+
+  "à ligne. Une <b>ligne de tantièmes</b> ajoutée hérite de même du dénominateur de celle "+
+  "du dessus. Jamais les parts, en revanche : une part recopiée serait une erreur "+
+  "recopiée. "+
+  "<b>Sous le dernier lot, le cumul</b> : ce que la vente emporte au total, nature par "+
+  "nature — « 140 / 10 000 èmes — parties communes générales (2 lots) ». C'est le chiffre "+
+  "qu'on vérifie contre l'état descriptif, et il se recalcule à la frappe. "+
+  "Les deux listes — les <b>types de lot</b> et les <b>natures de charges</b> — se "+
+  "complètent par le <b>+</b> à côté de la case et se corrigent une fois pour toutes dans "+
+  "l'onglet <b>Listes</b> : chaque copropriété a ses usages, et personne ne les connaît "+
+  "d'avance."],
  ["Les pièces : les totaux sur la ligne du titre",
   "Les totaux tenaient dans un tableau sous le tableau — une ligne par niveau, le total "+
   "tout en bas — et prenaient cinq centimètres de hauteur pour cinq nombres. Ils sont "+
@@ -36055,10 +36655,10 @@ const AIDE = [
   "<b>Fiche avis</b> ouvre le dossier directement sur sa page Avis ; la <b>croix</b> écarte "+
   "la ligne sans rien envoyer — côté par côté —, et un rappel en bas de la carte permet de "+
   "tout rétablir."],
- ["Aujourd'hui — le tableau, puis trois tuiles",
+ ["Aujourd'hui — le tableau, puis cinq tuiles",
   "La page d'accueil tient en deux choses : le <b>tableau des dossiers en cours</b>, en "+
-  "tête — c'est la raison d'être de la page —, et en dessous <b>trois tuiles</b>, de "+
-  "largeur égale, aussi larges à elles trois que le tableau. Rien d'autre. "+
+  "tête — c'est la raison d'être de la page —, et en dessous <b>cinq tuiles</b>, de "+
+  "largeur égale, aussi larges à elles cinq que le tableau. Rien d'autre. "+
   "Chaque tuile porte son titre, puis le <b>compte en grand</b> : rouge quand il y a "+
   "urgence, orangé quand il y a à faire, gris quand il n'y a rien. C'est le nombre qu'on "+
   "lit de loin, pas le titre. "+
@@ -36067,17 +36667,49 @@ const AIDE = [
   "on perdait de vue ce qu'on venait de quitter et la page changeait de hauteur à chaque "+
   "clic. On referme par la croix, par <kbd>Échap</kbd> ou en cliquant à côté, et l'on est "+
   "exactement là où l'on était. "+
+  "L'ordre est celui de la journée : ce qui court après un mandat déjà signé, puis ce "+
+  "qui court après un mandat à prendre, puis les acquéreurs, puis les recherches, puis "+
+  "les avis. "+
   "<b>1. Dossiers à traiter</b> — les mandats à échéance, les dates butoir et les "+
   "diagnostics réunis. Voyez le chapitre suivant. "+
-  "<b>2. Suivi des avis</b> — les ventes signées à solliciter et les demandes restées "+
-  "sans réponse, dans la même fenêtre qu'avant. "+
-  "<b>3. Recherches</b> — ce qui était le tableau « Demandeurs et biens en vente ». Le "+
+  "<b>2. Estimations à traiter</b> — les avis de valeur remis qui n'ont pas encore "+
+  "donné de mandat, à relancer à sept, trente et quatre-vingt-dix jours. Son chapitre "+
+  "est plus bas. "+
+  "<b>3. Parcours d'achat</b> — les offres en cours, de l'offre au compromis : ce qui "+
+  "attend un geste de vous. "+
+  "<b>4. Recherches</b> — ce qui était le tableau « Demandeurs et biens en vente ». Le "+
   "grand nombre est celui des <b>biens à proposer</b>, tous demandeurs confondus ; la "+
   "ligne du dessous dit combien de demandeurs attendent. "+
+  "<b>5. Suivi des avis</b> — les ventes signées à solliciter et les demandes restées "+
+  "sans réponse, dans la même fenêtre qu'avant. "+
   "Les deux anneaux de répartition restent derrière le bouton du bas, dans leur tiroir "+
   "latéral. "+
   "La <b>comparaison de deux périmètres</b> garde l'ancienne présentation, toutes cartes "+
   "dépliées côte à côte : elle est faite pour tout montrer d'un coup."],
+ ["Estimations à traiter : relancer un propriétaire, ou s'arrêter",
+  "Un avis de valeur remis et jamais relancé, c'est un mandat perdu sans qu'on sache "+
+  "pourquoi. La tuile <b>Estimations à traiter</b> compte les propriétaires à rappeler, "+
+  "et sa fenêtre les liste du plus en retard au plus récent. "+
+  "<b>Trois rappels</b>, espacés comme l'attente d'un propriétaire : à <b>sept jours</b> "+
+  "il vient de lire le document et il a des questions ; à <b>trente</b> il a comparé "+
+  "ailleurs ; à <b>quatre-vingt-dix</b> il a soit vendu, soit renoncé — et dans les deux "+
+  "cas il faut le savoir. "+
+  "<b>Deux conditions, et elles se lisent seules.</b> La première : l'avis a été "+
+  "<b>remis</b> — c'est la date de remise qui lance le compte, saisie au volet "+
+  "Estimation, et non celle de la visite. La seconde : le bien <b>n'a pas de mandat</b>. "+
+  "Un bien estimé devenu mandat sort de cette liste <b>tout seul</b>, sans rien à "+
+  "cocher : il a sa place dans « Dossiers à traiter ». "+
+  "<b>Une seule relance se pose à la fois</b> : la plus avancée qui soit échue. Un avis "+
+  "remis il y a cent jours et jamais relancé appelle la relance à quatre-vingt-dix, pas "+
+  "les trois — celle à sept jours n'a plus de sens. De même, <b>« Relance faite »</b> à "+
+  "quatre-vingt-dix marque aussi les paliers précédents : ils sont devenus sans objet. "+
+  "<b>« Arrêter… »</b> met fin au suivi, avec son <b>motif</b> — mandat pris par un "+
+  "confrère, vendu de particulier à particulier, bien retiré, propriétaire injoignable… "+
+  "—, pris dans une liste qui se complète par le <b>+</b>. Ce n'est pas un abandon, "+
+  "c'est une décision : elle se relit sous <b>Suivis arrêtés</b>, au bas de la fenêtre, "+
+  "et <b>« Reprendre »</b> la défait si vous changez d'avis. "+
+  "Les deux boutons agissent sur le dossier concerné <b>sans l'ouvrir</b> : vous restez "+
+  "sur votre liste, et vous la finissez."],
  ["Dossiers à traiter : une ligne par dossier, et tout mène quelque part",
   "Il y avait trois tableaux — mandats à échéance, dates butoir, diagnostics — à ouvrir "+
   "l'un après l'autre, et le même dossier qui revenait dans deux d'entre eux sans qu'on le "+
